@@ -4,3 +4,4 @@ ui/src/environments/environment*.ts
 .DS_Store
 .angular/
 dist/
+!ui/src/environments/environment.example.ts
