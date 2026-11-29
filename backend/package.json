@@ -1,0 +1,19 @@
+{
+  "name": "weather-app",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node --env-file=.env rest/server.js",
+    "dev": "node --env-file=.env --watch rest/server.js",
+    "test": "node --env-file=.env --test"
+  },
+  "dependencies": {
+    "cors": "^2.8.6",
+    "exceljs": "^4.4.0",
+    "express": "^5.3.0",
+    "pdfkit": "^0.21.0",
+    "pdfkit-table": "^0.2.11",
+    "pg": "^8.23.1"
+  }
+}

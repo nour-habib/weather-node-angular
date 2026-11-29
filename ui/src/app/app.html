@@ -1,0 +1,151 @@
+
+<main>
+  
+  <h1>Weather App</h1>
+
+  <form role="search" (submit)="searchClick($event)">
+    <input type="search" id="searchBar" placeholder="Enter the city name" aria-label="Search" [formField]="searchForm.city" />
+
+    <div class="dateRangeContainer">
+      @if (searchForm.fromDate !== undefined) {
+        <label for="start-date">Start Date:</label>
+        <input type="date" id="start-date" [formField]="searchForm.fromDate">
+      }
+    
+      @if (searchForm.toDate !== undefined) {
+        <label for="end-date">End Date:</label>
+        <input type="date" id="end-date" [formField]="searchForm.toDate">
+      }
+    </div><!--close dateRangeContainer-->
+
+    <button id="formButton" type="submit">Search</button>
+  </form><!--close form-->
+
+
+<div id="contentContainer">
+
+  <h2>Live Weather Data</h2>
+
+<!--default content-->
+
+@if (searchItem(); as sItem)
+{
+  <div id="searchResults">
+    <!--show search reults-->
+    <h2>{{ sItem.city }}, {{ sItem.country}}</h2>
+
+    <div id="dateGrid" >
+      @for (date of sItem.dates; track date; let j = $index)
+      {
+          <div id="dateBox">
+            <p>Date: {{ date }}</p>
+            <p>Max temp: {{ sItem.max_temp[j] }} °C</p>
+            <p>Min temp: {{ sItem.min_temp[j] }} °C</p>
+            <p>Average temp: {{ sItem.avg_temp[j] }} °C</p>
+          </div><!--close dateBox-->
+      }
+  </div><!--close dateGrid-->
+
+  <button (click)="saveCityWeather(sItem)">Save</button>
+
+  <h2>Videos You Might Like</h2>
+    <div id="videosContainer">
+      @if(youtubeVideos().length)
+      {
+        @for (video of youtubeVideos(); track video.id)
+        {
+          <a class="videoThumbnail" [href]="'https://www.youtube.com/watch?v=' + video.id" target="_blank">
+            <img [src]="video.thumbnail" />
+            <p>{{ video.title }}</p>
+          </a>
+        }
+      }
+    </div><!--close videosContainer-->
+
+  </div><!--close searchResults-->
+
+
+
+
+}
+
+@else
+{
+  <div id="defaultContainer">
+    @for (i of historyArray(); track i)
+    {
+      <div class ="cityContainer" id="{{ i.city }}"><h3>{{ i.city }}, {{ i.country }}</h3>
+        <p>Maximum: {{ i.max_temp[0] }} °C</p>
+        <p>Mean: {{ i.avg_temp[0] }} °C</p>
+        <p>Minimum: {{ i.min_temp[0] }} °C</p>
+
+        <button (click)="saveCityWeather(i)">Save</button>
+      
+      </div><!--close cityContainer-->
+    }
+
+  </div><!--close defaultContainer-->
+  
+  <div id="userContainer">
+    <!--close show user-saved data from the database-->
+
+    <h2>Saved Data</h2>
+
+    @if(historyData().length)
+    {
+      <div id="dateGrid" >
+        @for(hData of historyData(); track $index)
+        {
+            <div id="dateBox">
+              <p>City: {{ hData.city }}</p>
+              <p>Country: {{ hData.country }}</p>
+              <p>Date: {{ $any(hData).date | date: 'mediumDate' }}</p>
+              <p>Longitude: {{ hData.longitude }}</p>
+              <p>Latitude: {{ hData.latitude }}</p>
+              @if (editingNote() === hData.id)
+              {
+                <input type="text" [value]="noteDraft" (input)="noteDraft = $any($event.target).value" placeholder="Add a note">
+                <button (click)="edit(hData.id)">Save</button>
+                <button (click)="editingNote.set(null)">Cancel</button>
+              }
+              @else
+              {
+                <p>Note: {{ hData.note || 'No note' }}</p>
+                  <button (click)="beginEditing(hData)">Edit</button>
+                  <button (click)="delete(hData)">Delete</button>
+              }
+            </div><!--close dateBox-->
+        }        
+    </div><!--close dateGrid-->
+
+    <div id="dataOptions">
+      <button id="exportButton" (click)="showMenu()">Export Data</button>
+      @if(menuToggle())
+      {
+        <menu>
+          <ul><button (click)="exportData('csv')">CSV</button></ul>
+          <ul><button (click)="exportData('pdf')">PDF</button></ul>
+          <ul><button (click)="exportData('json')">JSON</button></ul>
+          <ul><button (click)="exportData('excel')">Excel</button></ul>
+        </menu>
+      }
+    </div><!--close dataOptions-->
+    }
+
+    @else
+    {
+      <h3>The user has not saved any data.</h3>
+    }
+    
+
+    
+
+  </div>
+
+}
+
+</div><!--close contentContainer  -->
+
+
+
+</main><!--close main-->

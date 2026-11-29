@@ -1,0 +1,6 @@
+.env
+node_modules/
+ui/src/environments/environment*.ts
+.DS_Store
+.angular/
+dist/
