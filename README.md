@@ -4,7 +4,7 @@ Search any city to see its current weather or a date range of history, watch rel
 
 **Author:** Nour Habib
 **LinkedIn:** https://www.linkedin.com/in/nourhabib23/
-**Video Demo**: [TBD](https://youtu.be/xBBgHjo2Os0)
+**Video Demo**: [Link](https://youtu.be/xBBgHjo2Os0)
 
 ## Tech stack
 - **Frontend:** Angular
