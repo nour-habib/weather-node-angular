@@ -12,9 +12,9 @@ export async function exportData(format)
         city: row.city,
         country: row.country,
         date: row.date,
-        max_temp: row.max_temp[0],
-        min_temp: row.min_temp[0],
-        avg_temp: row.avg_temp[0],
+        max_temp: row.max_temp,
+        min_temp: row.min_temp,
+        avg_temp: row.avg_temp,
     }));
 
     if (rows.length < 1)
